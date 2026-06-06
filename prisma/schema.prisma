@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model College {
+  id         Int      @id @default(autoincrement())
+  name       String
+  location   String
+  state      String
+  fees       Int      // Annual fees in INR
+  rating     Float
+  overview   String   @db.Text
+  courses    String[] // e.g. ["Computer Science", "Electrical Engineering"]
+  placements Json     // { avgPackage: number, highestPackage: number, topRecruiters: string[] }
+  reviews    Json     // [ { author: string, rating: number, comment: string } ]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
